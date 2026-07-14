@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>День рождения</title>
+</head>
+<body>
+	<script>
+		// Запрашиваем день, месяц и год рождения
+		let day = promt("Введите день своего рождения(число):");
+		let month = promt("Введите месяц своего рождения(число):");
+		let year = promt("Введите год своего рождения(число):");
+
+	    let day = Number(day);
+		let month = Number(month);
+		let year = Number(year);
+
+        //создаём функцию для определения дня недели
+		let birthDate = new Date(year, month - 1, day);
+
+		let weekDayNumber = birthDate.getDay();
+
+		function getWeekDayName(dayCode) {
+			let days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
+			return days[dayCode];
+
+			//функция для проверки , является ли год високосным
+		function isLeapYear(year) {
+			if (year % 400 === 0) {
+                return true;
+            } else if (year % 100 === 0) {
+                return false;
+            } else if (year % 4 === 0) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        //функция, которая вычисляет возраст пользователя
+        function calculateAge(d, m, y) {
+                let now = new Date();                // текущая дата
+                let currentYear = now.getFullYear();
+                let currentMonth = now.getMonth() + 1; // месяцы от 0 до 11, поэтому +1
+                let currentDay = now.getDate();
+
+                // Сначала считаем разницу в годах
+                let age = currentYear - y;
+
+                // Если день рождения в этом году ещё не наступил, уменьшаем возраст на 1
+                if (currentMonth < m || (currentMonth === m && currentDay < d)) {
+                    age--;
+                }
+                return age;
+            }
+
+            //реализуем вывод в консоль как на электронном табло
+           let dayStr = String(day).padStart(2, '0');
+           let monthStr = String(month).padStart(2, '0');
+           let yearStr = String(year).padStart(4, '0');
+
+           let d1 = dayStr[0];
+           let d2 = dayStr[1];
+           let m1 = monthStr[0];
+           let m2 = monthStr[1];
+           let y1 = yearStr[0];
+           let y2 = yearStr[1];
+           let y3 = yearStr[2];
+           let y4 = yearStr[3];
+
+           let patterns = {
+            '0': ["***", "* *", "* *", "* *", "***"],
+            '1': ["  *", "  *", "  *", "  *", "  *"],
+            '2': ["***", "  *", "***", "*  ", "***"],
+            '3': ["***", "  *", "***", "  *", "***"],
+            '4': ["* *", "* *", "***", "  *", "  *"],
+            '5': ["***", "*  ", "***", "  *", "***"],
+            '6': ["***", "*  ", "***", "* *", "***"],
+            '7': ["***", "  *", "  *", "  *", "  *"],
+            '8': ["***", "* *", "***", "* *", "***"],
+            '9': ["***", "* *", "***", "  *", "***"]
+        };
+
+           for (var row = 0; row < 5; row++) {
+           	var dayLine = patterns[d1][row] + patterns[d2][row];
+            var monthLine = patterns[m1][row] + patterns[m2][row];
+            var yearLine = patterns[y1][row] + patterns[y2][row] + patterns[y3][row] + patterns[y4][row];
+            var fullLine = dayLine + " " + monthLine + " " + yearLine;
+            console.log(fullLine);
+        }
+    </script>
+</body> 
+</html>
