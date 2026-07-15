@@ -12,9 +12,9 @@
 		let month = promt("Введите месяц своего рождения(число):");
 		let year = promt("Введите год своего рождения(число):");
 
-	    let day = Number(day);
-		let month = Number(month);
-		let year = Number(year);
+	    day = Number(day);
+		month = Number(month);
+		year = Number(year);
 
         //создаём функцию для определения дня недели
 		let birthDate = new Date(year, month - 1, day);
@@ -24,7 +24,7 @@
 		function getWeekDayName(dayCode) {
 			let days = ["Воскресенье", "Понедельник", "Вторник", "Среда", "Четверг", "Пятница", "Суббота"];
 			return days[dayCode];
-
+        }
 			//функция для проверки , является ли год високосным
 		function isLeapYear(year) {
 			if (year % 400 === 0) {
